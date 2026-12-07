@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import api from "../services/api";
-import "./Orders.css";
+import "./orders.css";
 
 function Orders() {
   const [orders, setOrders] = useState([]);
