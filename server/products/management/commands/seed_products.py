@@ -122,10 +122,86 @@ class Command(BaseCommand):
             ("Sports Training Top", "Adidas", "Gym", 999, 15,"https://m.media-amazon.com/images/I/71zk+Crgq6L._AC_UY1100_.jpg"),
         ]
 
+        product_attributes = {
+            # T-Shirts
+            "Oversized Black T-Shirt": (["Black"], ["S", "M", "L", "XL"], "Casual"),
+            "Classic White T-Shirt": (["White"], ["S", "M", "L", "XL"], "Casual"),
+            "Graphic Print T-Shirt": (["Black", "White", "Red"], ["S", "M", "L", "XL"], "Casual"),
+            "Cotton Polo T-Shirt": (["Black", "Blue", "White"], ["S", "M", "L", "XL"], "Casual"),
+            "Striped T-Shirt": (["Blue", "White"], ["S", "M", "L", "XL"], "Casual"),
+
+            # Shirts
+            "Blue Casual Shirt": (["Blue"], ["S", "M", "L", "XL"], "Casual"),
+            "Checked Flannel Shirt": (["Red", "Blue", "Black"], ["S", "M", "L", "XL"], "Casual"),
+            "White Formal Shirt": (["White"], ["S", "M", "L", "XL"], "Formal"),
+            "Linen Summer Shirt": (["Brown", "White"], ["S", "M", "L", "XL"], "Casual"),
+            "Denim Shirt": (["Blue"], ["S", "M", "L", "XL"], "Casual"),
+
+            # Jeans
+            "Slim Fit Blue Jeans": (["Blue"], ["28", "30", "32", "34", "36"], "Casual"),
+            "Black Straight Jeans": (["Black"], ["28", "30", "32", "34", "36"], "Casual"),
+            "Classic Denim Jeans": (["Blue"], ["28", "30", "32", "34", "36"], "Casual"),
+            "Relaxed Fit Jeans": (["Blue"], ["28", "30", "32", "34", "36"], "Casual"),
+            "Dark Blue Skinny Jeans": (["Blue"], ["28", "30", "32", "34", "36"], "Casual"),
+
+            # Dresses
+            "Floral Summer Dress": (["Pink", "Yellow", "White"], ["S", "M", "L", "XL"], "Everyday"),
+            "Black Party Dress": (["Black"], ["S", "M", "L", "XL"], "Party"),
+            "Casual Midi Dress": (["Pink", "Brown"], ["S", "M", "L", "XL"], "Casual"),
+            "Elegant Evening Dress": (["Blue", "Black"], ["S", "M", "L", "XL"], "Party"),
+            "Printed Maxi Dress": (["Red", "Pink", "Blue"], ["S", "M", "L", "XL"], "Everyday"),
+
+            # Jackets
+            "Olive Green Jacket": (["Green"], ["S", "M", "L", "XL"], "Casual"),
+            "Denim Jacket": (["Blue"], ["S", "M", "L", "XL"], "Casual"),
+            "Black Bomber Jacket": (["Black"], ["S", "M", "L", "XL"], "Casual"),
+            "Hooded Sports Jacket": (["Black", "Blue"], ["S", "M", "L", "XL"], "Sports"),
+            "Classic Winter Jacket": (["Black", "Brown"], ["S", "M", "L", "XL"], "Casual"),
+
+            # Shoes
+            "Red Running Shoes": (["Red"], ["6", "7", "8", "9", "10"], "Sports"),
+            "White Casual Sneakers": (["White"], ["6", "7", "8", "9", "10"], "Casual"),
+            "Black Sports Shoes": (["Black"], ["6", "7", "8", "9", "10"], "Sports"),
+            "Classic Leather Sneakers": (["Brown", "Black"], ["6", "7", "8", "9", "10"], "Casual"),
+            "Everyday Walking Shoes": (["Black", "White"], ["6", "7", "8", "9", "10"], "Everyday"),
+
+            # Casual
+            "Casual Cotton Hoodie": (["Black", "Blue"], ["S", "M", "L", "XL"], "Casual"),
+            "Beige Chino Trousers": (["Brown"], ["28", "30", "32", "34", "36"], "Casual"),
+            "Everyday Joggers": (["Black", "Blue"], ["S", "M", "L", "XL"], "Everyday"),
+            "Casual Denim Shorts": (["Blue"], ["S", "M", "L", "XL"], "Casual"),
+            "Printed Summer Top": (["Pink", "Yellow", "White"], ["S", "M", "L", "XL"], "Everyday"),
+
+            # Formal
+            "Classic Black Blazer": (["Black"], ["S", "M", "L", "XL"], "Formal"),
+            "Formal Grey Trousers": (["Black", "Brown"], ["28", "30", "32", "34", "36"], "Formal"),
+            "Slim Fit Formal Suit": (["Black", "Blue"], ["S", "M", "L", "XL"], "Formal"),
+            "Formal White Blouse": (["White"], ["S", "M", "L", "XL"], "Formal"),
+            "Navy Blue Waistcoat": (["Blue"], ["S", "M", "L", "XL"], "Formal"),
+
+            # Party
+            "Sequin Party Top": (["Black", "Pink"], ["S", "M", "L", "XL"], "Party"),
+            "Elegant Black Gown": (["Black"], ["S", "M", "L", "XL"], "Party"),
+            "Party Wear Shirt": (["Black", "White"], ["S", "M", "L", "XL"], "Party"),
+            "Satin Evening Top": (["Pink", "Black"], ["S", "M", "L", "XL"], "Party"),
+            "Embellished Party Dress": (["Pink", "Black"], ["S", "M", "L", "XL"], "Party"),
+
+            # Gym
+            "Gym Training T-Shirt": (["Black", "Red"], ["S", "M", "L", "XL"], "Sports"),
+            "Adidas Training Leggings": (["Black"], ["S", "M", "L", "XL"], "Sports"),
+            "Puma Sports Shorts": (["Black", "Blue"], ["S", "M", "L", "XL"], "Sports"),
+            "Gym Performance Hoodie": (["Black", "Blue"], ["S", "M", "L", "XL"], "Sports"),
+            "Sports Training Top": (["Black", "White"], ["S", "M", "L", "XL"], "Sports"),
+        }
+
+
+       
         added = 0
-        existing = 0
+        updated = 0
 
         for name, brand, category, price, stock, image in products:
+            colors, sizes, dress_style = product_attributes[name]
+
             _, created = Product.objects.update_or_create(
                 name=name,
                 defaults={
@@ -139,19 +215,20 @@ class Command(BaseCommand):
                         "fashion item for your wardrobe."
                     ),
                     "image": image,
+                    "colors": colors,
+                    "sizes": sizes,
+                    "dress_style": dress_style,
                 },
             )
 
             if created:
                 added += 1
             else:
-                existing += 1
+                updated += 1
 
         self.stdout.write(
             self.style.SUCCESS(
-                f"Finished! Added {added} products. "
-                f"{existing} products already existed."
+                f"Finished! Added {added} products and "
+                f"updated {updated} existing products."
             )
         )
-
-   
