@@ -3,8 +3,11 @@ import axios from "axios";
 import store from "../redux/store";
 import { setCredentials, logout } from "../redux/authSlice";
 
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api/";
+
 const api = axios.create({
-  baseURL: "http://127.0.0.1:8000/api/",
+  baseURL: API_URL,
   headers: {
     "Content-Type": "application/json",
   },
@@ -12,7 +15,7 @@ const api = axios.create({
 
 // Separate instance for refreshing tokens
 const refreshApi = axios.create({
-  baseURL: "http://127.0.0.1:8000/api/",
+  baseURL: API_URL,
 });
 
 // Attach access token to every API request
@@ -72,7 +75,6 @@ api.interceptors.response.use(
           `Bearer ${newAccess}`;
 
         return api(originalRequest);
-
       } catch (refreshError) {
         store.dispatch(logout());
         return Promise.reject(refreshError);
@@ -84,4 +86,3 @@ api.interceptors.response.use(
 );
 
 export default api;
-
